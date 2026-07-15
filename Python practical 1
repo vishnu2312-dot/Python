@@ -1,0 +1,28 @@
+class Student:
+
+    def __init__(self, name, roll_no, branch):
+        self.name = name
+        self.roll_no = roll_no
+        self.branch = branch
+
+    def show_details(self):
+        print("Student Name :", self.name)
+        print("Roll Number  :", self.roll_no)
+        print("Branch       :", self.branch)
+
+    def study(self):
+        print(self.name, "is studying Python.")
+
+
+student1 = Student("Vishnu", 32, "CSE")
+student2 = Student("Rahul", 18, "IT")
+
+print("Student 1 Details")
+student1.show_details()
+student1.study()
+
+print()
+
+print("Student 2 Details")
+student2.show_details()
+student2.study()
