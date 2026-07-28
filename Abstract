@@ -1,24 +1,83 @@
-class Animal(ABC):
+from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    """Abstract base class for all shapes."""
+
+    def __init__(self, name: str):
+        self.name = name
 
     @abstractmethod
-    def sound(self):
+    def area(self) -> float:
+        """Return the area of the shape."""
         pass
 
+    @abstractmethod
+    def describe(self) -> None:
+        """Print a description of the shape."""
+        pass
 
-class Dog(Animal):
-
-    def sound(self):
-        print("Dog barks")
-
-
-class Cat(Animal):
-
-    def sound(self):
-        print("Cat meows")
+    def print_info(self) -> None:
+        """Common behavior for all shapes."""
+        print(f"{self.name}: area = {self.area():.2f}")
 
 
-dog = Dog()
-cat = Cat()
+class Circle(Shape):
+    def __init__(self, radius: float):
+        super().__init__("Circle")
+        self.radius = radius
 
-dog.sound()
-cat.sound()
+    def area(self) -> float:
+        from math import pi
+        return pi * self.radius ** 2
+
+    def describe(self) -> None:
+        print(f"A circle with radius {self.radius}.")
+
+
+class Rectangle(Shape):
+    def __init__(self, width: float, height: float):
+        super().__init__("Rectangle")
+        self.width = width
+        self.height = height
+
+    def area(self) -> float:
+        return self.width * self.height
+
+    def describe(self) -> None:
+        print(f"A rectangle {self.width} x {self.height}.")
+
+
+class Triangle(Shape):
+    def __init__(self, base: float, height: float):
+        super().__init__("Triangle")
+        self.base = base
+        self.height = height
+
+    def area(self) -> float:
+        return 0.5 * self.base * self.height
+
+    def describe(self) -> None:
+        print(f"A triangle with base {self.base} and height {self.height}.")
+
+
+def display_shape(shape: Shape) -> None:
+    """Use polymorphism: works for any Shape subclass."""
+    shape.print_info()
+    shape.describe()
+    print("---")
+
+
+def main() -> None:
+    shapes = [
+        Circle(radius=5.0),
+        Rectangle(width=4.0, height=6.0),
+        Triangle(base=3.0, height=5.0),
+    ]
+
+    print("Shape information using inheritance, polymorphism, and abstract classes:\n")
+    for shape in shapes:
+        display_shape(shape)
+
+
+if __name__ == "__main__":
+    main()
